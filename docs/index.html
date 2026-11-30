@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rastro · o detetive do Pix</title>
+<meta name="description" content="Rastro segue o dinheiro de um golpe de Pix por até 5 camadas de contas laranja e entrega ao analista o caso pronto para bloquear no formato do MED 2.0. Dados 100% sintéticos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <div class="logo">R</div>
+    <div>
+      <h1>Rastro</h1>
+      <p>o detetive do Pix</p>
+    </div>
+  </div>
+  <nav>
+    <a class="isca" href="isca/index.html" title="A Vovó Dalva prende o golpista na linha e captura a chave Pix">📞 Começou com a Isca</a>
+    <a href="#caixa-preta">Por que não é caixa preta</a>
+    <a href="https://github.com/carrgust/rastro" target="_blank" rel="noopener">Código</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-txt">
+    <span class="selo-trilha">Hack Brasil 2026 · Cibersegurança</span>
+    <h2>O golpista espalha o dinheiro em 28 minutos.<br>O Rastro segue cada centavo por 5 camadas.</h2>
+    <p>Quando alguém cai num golpe de Pix, o Rastro percorre o grafo de transações a partir do Pix contestado, pontua cada conta laranja com sinais explicáveis, calcula quanto ainda dá para bloquear e entrega ao analista o caso pronto no formato do <b>MED 2.0</b>, obrigatório desde 02/02/2026.</p>
+    <div class="numeros">
+      <div><b>2,17 mi</b><span>estelionatos registrados em 2024 (FBSP)</span></div>
+      <div><b>24 mi</b><span>brasileiros já caíram em golpe de Pix ou boleto (Datafolha)</span></div>
+      <div><b>5 níveis</b><span>de rastreio exigidos pelo MED 2.0</span></div>
+    </div>
+    <div class="cenarios" id="cenarios">
+      <button class="principal" data-cenario="falsa-central">▶ Simular golpe da falsa central, R$ 8.000</button>
+      <button data-cenario="falso-parente">Falso parente, R$ 3.500</button>
+      <button data-cenario="falsa-venda">Falsa venda, R$ 1.200</button>
+    </div>
+    <div class="isca-banner" id="isca-banner" hidden></div>
+  </div>
+</section>
+
+<main class="palco" id="palco" hidden>
+  <section class="grafo-wrap">
+    <div class="grafo-topo">
+      <div>
+        <div class="cen-nome" id="cen-nome"></div>
+        <div class="fase" id="fase"></div>
+      </div>
+      <div class="controles">
+        <button id="btn-pausa">❚❚ Pausar</button>
+        <button id="btn-vel">Velocidade 1x</button>
+        <button id="btn-reiniciar">↺ Reiniciar</button>
+      </div>
+    </div>
+    <div class="niveis" id="niveis"></div>
+    <div id="grafo"></div>
+    <div class="legenda">
+      <span><i class="b vit"></i>vítima</span>
+      <span><i class="b mula"></i>mula provável</span>
+      <span><i class="b susp"></i>suspeita</span>
+      <span><i class="b boa"></i>terceiro de boa-fé</span>
+      <span><i class="b blq"></i>bloqueada pelo analista</span>
+      <span><i class="b perd"></i>sacado ou fora do alcance</span>
+      <span class="dica">clique numa conta para abrir o caso</span>
+    </div>
+  </section>
+
+  <aside class="painel">
+    <div class="relogio"><span id="relogio">14h00</span><small id="relogio-sub"></small></div>
+    <div class="contador">
+      <small>ainda bloqueáveis</small>
+      <div id="bloqueavel" class="valor-grande">R$ 0,00</div>
+      <div class="barra"><div id="barra-bloq"></div></div>
+    </div>
+    <div class="mini">
+      <div class="ok"><small>recuperado para a vítima</small><b id="recuperado">R$ 0,00</b></div>
+      <div class="ruim"><small>perdido (saque ou nível 6)</small><b id="perdido">R$ 0,00</b></div>
+    </div>
+    <div class="motor-info" id="motor-info"></div>
+    <h3>Fila de bloqueio do analista</h3>
+    <ol class="fila" id="fila"><li class="vazio">A fila aparece quando a vítima contesta o Pix.</li></ol>
+    <button class="todos" id="btn-todos" hidden>Revisar o próximo da fila</button>
+  </aside>
+</main>
+
+<section class="fim" id="fim" hidden></section>
+
+<section class="caixa-preta" id="caixa-preta">
+  <h2>Por que não é uma caixa preta</h2>
+  <p>O Rastro separa três papéis e nunca os mistura:</p>
+  <div class="tres">
+    <div><b>Números do motor determinístico</b><span>Python puro, sem aprendizado de máquina. A mesma entrada gera sempre a mesma saída, e cada ponto da pontuação aponta para um fato do extrato.</span></div>
+    <div><b>Texto da IA</b><span>A IA de linguagem só redige a análise no formato do MED a partir dos números do motor. Ela não calcula, não pontua e não decide.</span></div>
+    <div><b>Decisão do analista</b><span>Nenhum bloqueio acontece sozinho. O analista lê o caso e clica em concordar ou não.</span></div>
+  </div>
+  <div class="cp-grid">
+    <div>
+      <h3>Sinais e pesos da pontuação de mula</h3>
+      <table id="tabela-pesos"><thead><tr><th>Sinal</th><th>Peso</th></tr></thead><tbody></tbody></table>
+      <p class="nota">Pontuação de 0 a 100. A partir de 60: mula provável. De 35 a 59: suspeita, com análise reforçada. Abaixo de 35: baixo risco. Comércio antigo, com movimento regular e sem sinais fortes, é tratado como terceiro de boa-fé e nunca entra na fila.</p>
+    </div>
+    <div>
+      <h3>Como o dinheiro é seguido</h3>
+      <ol class="passos">
+        <li><b>Busca temporal no grafo.</b> A partir do Pix contestado, o motor percorre as transações em ordem de tempo e segue cada saída até o 5º nível, o limite do MED 2.0.</li>
+        <li><b>Atribuição proporcional.</b> Se uma conta já tinha dinheiro próprio, cada saída leva a mesma proporção de dinheiro rastreado que havia no saldo. Ninguém é acusado por dinheiro que não veio do golpe.</li>
+        <li><b>Sem olhar o futuro.</b> O caso é montado só com o que aconteceu até o instante da contestação. O relógio depois disso é uma simulação do que acontece se ninguém agir.</li>
+        <li><b>Prioridade.</b> Saldo bloqueável vezes pontuação, com peso maior para contas que repassam rápido. Quem vai sumir primeiro aparece primeiro.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><b>Dados 100% sintéticos.</b> Nenhuma pessoa, conta ou chave real. Chaves usam o domínio reservado <code>.invalid</code>. Sem cripto e sem token financeiro.</p>
+  <p>Fontes: <a href="https://bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf" target="_blank" rel="noopener">Guia do MED, Banco Central</a> · <a href="https://www1.folha.uol.com.br/mercado/2026/02/regra-do-pix-para-rastrear-dinheiro-que-foi-desviado-em-golpe-entra-em-vigor-nesta-segunda-2.shtml" target="_blank" rel="noopener">Folha, 02/02/2026: MED 2.0 obrigatório</a> · Fórum Brasileiro de Segurança Pública · Datafolha</p>
+  <p>Rastro · Hack Brasil 2026 · Licença MIT · Gustavo Martini Carriconde, ResumoCast Ventures</p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-caixa">
+    <button class="fechar" id="modal-fechar" aria-label="Fechar">×</button>
+    <div id="modal-corpo"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
