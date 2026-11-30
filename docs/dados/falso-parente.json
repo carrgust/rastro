@@ -1,0 +1,382 @@
+{
+ "transacao_contestada": "E2E2026113015010000917",
+ "agora": "2026-11-30T15:35:00-03:00",
+ "max_niveis": 5,
+ "contas": [
+  {
+   "id": "FP-3A",
+   "titular": "Fabio Silva (sintético)",
+   "banco": "Banco Simulado do Sul",
+   "chave_pix": "fp-3a@exemplo.invalid",
+   "tipo": "PF",
+   "nivel": 3,
+   "primeira_entrada": "2026-11-30T15:12:00-03:00",
+   "recebido_rastreado": 1732.67,
+   "bloqueavel_agora": 1732.67,
+   "score": 60,
+   "classificacao": "mula provável",
+   "sinais": [
+    {
+     "sinal": "conta_nova",
+     "peso": 20,
+     "descricao": "Conta aberta há menos de 90 dias quando recebeu o dinheiro",
+     "evidencia": "conta com 14 dias"
+    },
+    {
+     "sinal": "historico_ralo",
+     "peso": 15,
+     "descricao": "Menos de 5 transações nos 30 dias anteriores",
+     "evidencia": "0 transações nos 30 dias anteriores"
+    },
+    {
+     "sinal": "renda_incompativel",
+     "peso": 10,
+     "descricao": "Recebeu em 24 horas mais que a renda mensal declarada",
+     "evidencia": "recebeu 1,2x a renda mensal declarada em 24 h"
+    },
+    {
+     "sinal": "origem_suspeita",
+     "peso": 15,
+     "descricao": "Recebeu o dinheiro rastreado de uma conta já classificada como mula provável",
+     "evidencia": "recebeu de FP-2A"
+    }
+   ],
+   "terceiro_boa_fe": false,
+   "recomendacao": "bloqueio cautelar imediato do saldo rastreado",
+   "prioridade": 1039.6,
+   "ordem_bloqueio": 1
+  },
+  {
+   "id": "FP-2B",
+   "titular": "Olga Ramos (sintético)",
+   "banco": "Banco Exemplo S.A.",
+   "chave_pix": "fp-2b@exemplo.invalid",
+   "tipo": "PF",
+   "nivel": 2,
+   "primeira_entrada": "2026-11-30T15:05:00-03:00",
+   "recebido_rastreado": 1690.0,
+   "bloqueavel_agora": 1570.0,
+   "score": 60,
+   "classificacao": "mula provável",
+   "sinais": [
+    {
+     "sinal": "conta_nova",
+     "peso": 20,
+     "descricao": "Conta aberta há menos de 90 dias quando recebeu o dinheiro",
+     "evidencia": "conta com 11 dias"
+    },
+    {
+     "sinal": "historico_ralo",
+     "peso": 15,
+     "descricao": "Menos de 5 transações nos 30 dias anteriores",
+     "evidencia": "0 transações nos 30 dias anteriores"
+    },
+    {
+     "sinal": "renda_incompativel",
+     "peso": 10,
+     "descricao": "Recebeu em 24 horas mais que a renda mensal declarada",
+     "evidencia": "recebeu 1,2x a renda mensal declarada em 24 h"
+    },
+    {
+     "sinal": "origem_suspeita",
+     "peso": 15,
+     "descricao": "Recebeu o dinheiro rastreado de uma conta já classificada como mula provável",
+     "evidencia": "recebeu de FP-L1"
+    }
+   ],
+   "terceiro_boa_fe": false,
+   "recomendacao": "bloqueio cautelar imediato do saldo rastreado",
+   "prioridade": 942.0,
+   "ordem_bloqueio": 2
+  },
+  {
+   "id": "FP-2A",
+   "titular": "Joao Alves (sintético)",
+   "banco": "Instituicao de Pagamento Teste",
+   "chave_pix": "fp-2a@exemplo.invalid",
+   "tipo": "PF",
+   "nivel": 2,
+   "primeira_entrada": "2026-11-30T15:04:00-03:00",
+   "recebido_rastreado": 1800.0,
+   "bloqueavel_agora": 67.33,
+   "score": 80,
+   "classificacao": "mula provável",
+   "sinais": [
+    {
+     "sinal": "conta_nova",
+     "peso": 20,
+     "descricao": "Conta aberta há menos de 90 dias quando recebeu o dinheiro",
+     "evidencia": "conta com 27 dias"
+    },
+    {
+     "sinal": "repasse_rapido",
+     "peso": 20,
+     "descricao": "Repassou 80% ou mais do valor rastreado em até 30 minutos",
+     "evidencia": "repassou 97% em 8 min"
+    },
+    {
+     "sinal": "historico_ralo",
+     "peso": 15,
+     "descricao": "Menos de 5 transações nos 30 dias anteriores",
+     "evidencia": "0 transações nos 30 dias anteriores"
+    },
+    {
+     "sinal": "renda_incompativel",
+     "peso": 10,
+     "descricao": "Recebeu em 24 horas mais que a renda mensal declarada",
+     "evidencia": "recebeu 1,3x a renda mensal declarada em 24 h"
+    },
+    {
+     "sinal": "origem_suspeita",
+     "peso": 15,
+     "descricao": "Recebeu o dinheiro rastreado de uma conta já classificada como mula provável",
+     "evidencia": "recebeu de FP-L1"
+    }
+   ],
+   "terceiro_boa_fe": false,
+   "recomendacao": "bloqueio cautelar imediato do saldo rastreado",
+   "prioridade": 80.8,
+   "ordem_bloqueio": 3
+  },
+  {
+   "id": "FP-L1",
+   "titular": "Tania Alves (sintético)",
+   "banco": "Banco Ficticio Digital",
+   "chave_pix": "filho.novo.numero@exemplo.invalid",
+   "tipo": "PF",
+   "nivel": 1,
+   "primeira_entrada": "2026-11-30T15:01:00-03:00",
+   "recebido_rastreado": 3500.0,
+   "bloqueavel_agora": 10.0,
+   "score": 65,
+   "classificacao": "mula provável",
+   "sinais": [
+    {
+     "sinal": "conta_nova",
+     "peso": 20,
+     "descricao": "Conta aberta há menos de 90 dias quando recebeu o dinheiro",
+     "evidencia": "conta com 5 dias"
+    },
+    {
+     "sinal": "repasse_rapido",
+     "peso": 20,
+     "descricao": "Repassou 80% ou mais do valor rastreado em até 30 minutos",
+     "evidencia": "repassou 100% em 4 min"
+    },
+    {
+     "sinal": "historico_ralo",
+     "peso": 15,
+     "descricao": "Menos de 5 transações nos 30 dias anteriores",
+     "evidencia": "0 transações nos 30 dias anteriores"
+    },
+    {
+     "sinal": "renda_incompativel",
+     "peso": 10,
+     "descricao": "Recebeu em 24 horas mais que a renda mensal declarada",
+     "evidencia": "recebeu 2,5x a renda mensal declarada em 24 h"
+    }
+   ],
+   "terceiro_boa_fe": false,
+   "recomendacao": "bloqueio cautelar imediato do saldo rastreado",
+   "prioridade": 9.75,
+   "ordem_bloqueio": 4
+  },
+  {
+   "id": "PJ02",
+   "titular": "Posto Via Norte (sintético)",
+   "banco": "Banco Exemplo S.A.",
+   "chave_pix": "pj02@exemplo.invalid",
+   "tipo": "PJ",
+   "nivel": 3,
+   "primeira_entrada": "2026-11-30T15:20:00-03:00",
+   "recebido_rastreado": 120.0,
+   "bloqueavel_agora": 120.0,
+   "score": 15,
+   "classificacao": "baixo risco",
+   "sinais": [
+    {
+     "sinal": "origem_suspeita",
+     "peso": 15,
+     "descricao": "Recebeu o dinheiro rastreado de uma conta já classificada como mula provável",
+     "evidencia": "recebeu de FP-2B"
+    }
+   ],
+   "terceiro_boa_fe": true,
+   "recomendacao": "não bloquear: provável terceiro de boa-fé; pedir à instituição os dados da venda",
+   "prioridade": 0.0,
+   "ordem_bloqueio": null
+  }
+ ],
+ "arestas": [
+  {
+   "tx": "E2E2026113015010000917",
+   "de": "VIT-FP",
+   "para": "FP-L1",
+   "valor": 3500.0,
+   "rastreado": 3500.0,
+   "quando": "2026-11-30T15:01:00-03:00",
+   "nivel": 1,
+   "tipo": "pix"
+  },
+  {
+   "tx": "E2E2026113015040000918",
+   "de": "FP-L1",
+   "para": "FP-2A",
+   "valor": 1800.0,
+   "rastreado": 1800.0,
+   "quando": "2026-11-30T15:04:00-03:00",
+   "nivel": 2,
+   "tipo": "pix"
+  },
+  {
+   "tx": "E2E2026113015050000919",
+   "de": "FP-L1",
+   "para": "FP-2B",
+   "valor": 1690.0,
+   "rastreado": 1690.0,
+   "quando": "2026-11-30T15:05:00-03:00",
+   "nivel": 2,
+   "tipo": "pix"
+  },
+  {
+   "tx": "E2E2026113015120000920",
+   "de": "FP-2A",
+   "para": "FP-3A",
+   "valor": 1750.0,
+   "rastreado": 1732.67,
+   "quando": "2026-11-30T15:12:00-03:00",
+   "nivel": 3,
+   "tipo": "pix"
+  },
+  {
+   "tx": "E2E2026113015200000921",
+   "de": "FP-2B",
+   "para": "PJ02",
+   "valor": 120.0,
+   "rastreado": 120.0,
+   "quando": "2026-11-30T15:20:00-03:00",
+   "nivel": 3,
+   "tipo": "compra"
+  }
+ ],
+ "totais": {
+  "bloqueavel_agora": 3380.0,
+  "sacado": 0.0,
+  "fora_do_alcance": 0.0,
+  "em_terceiros_boa_fe": 120.0,
+  "contas_rastreadas": 5,
+  "niveis_atingidos": 3
+ },
+ "relogio": [
+  {
+   "quando": "2026-11-30T16:10:00-03:00",
+   "tx": "E2E2026113016100000922",
+   "conta": "FP-2B",
+   "bloqueavel": 70.0,
+   "tipo": "saque"
+  },
+  {
+   "quando": "2026-11-30T16:40:00-03:00",
+   "tx": "E2E2026113016400000923",
+   "conta": "FP-3A",
+   "bloqueavel": 56.21,
+   "tipo": "saque"
+  }
+ ],
+ "arestas_futuras": [
+  {
+   "tx": "E2E2026113016100000922",
+   "de": "FP-2B",
+   "para": null,
+   "valor": 1500.0,
+   "rastreado": 1500.0,
+   "quando": "2026-11-30T16:10:00-03:00",
+   "nivel": 3,
+   "tipo": "saque",
+   "destino_final": "saque em espécie"
+  },
+  {
+   "tx": "E2E2026113016400000923",
+   "de": "FP-3A",
+   "para": null,
+   "valor": 1700.0,
+   "rastreado": 1676.46,
+   "quando": "2026-11-30T16:40:00-03:00",
+   "nivel": 4,
+   "tipo": "saque",
+   "destino_final": "saque em espécie"
+  }
+ ],
+ "cenario": {
+  "id": "falso-parente",
+  "nome": "Golpe do falso parente",
+  "valor": 3500.0,
+  "relato": "A vitima recebeu mensagem de um suposto filho com numero novo pedindo R$ 3.500 com urgencia para pagar um boleto.",
+  "contestada_em": "2026-11-30T15:35:00-03:00",
+  "fim_simulacao": "2026-11-30T17:20:00-03:00"
+ },
+ "pesos": [
+  {
+   "sinal": "conta_nova",
+   "peso": 20,
+   "descricao": "Conta aberta há menos de 90 dias quando recebeu o dinheiro"
+  },
+  {
+   "sinal": "repasse_rapido",
+   "peso": 20,
+   "descricao": "Repassou 80% ou mais do valor rastreado em até 30 minutos"
+  },
+  {
+   "sinal": "origem_suspeita",
+   "peso": 15,
+   "descricao": "Recebeu o dinheiro rastreado de uma conta já classificada como mula provável"
+  },
+  {
+   "sinal": "historico_ralo",
+   "peso": 15,
+   "descricao": "Menos de 5 transações nos 30 dias anteriores"
+  },
+  {
+   "sinal": "pulverizacao",
+   "peso": 10,
+   "descricao": "Espalhou o dinheiro para 3 ou mais contas em até 60 minutos"
+  },
+  {
+   "sinal": "saque_em_especie",
+   "peso": 10,
+   "descricao": "Sacou em espécie até 24 horas depois de receber"
+  },
+  {
+   "sinal": "renda_incompativel",
+   "peso": 10,
+   "descricao": "Recebeu em 24 horas mais que a renda mensal declarada"
+  }
+ ],
+ "faixas": [
+  {
+   "a_partir_de": 60,
+   "classificacao": "mula provável"
+  },
+  {
+   "a_partir_de": 35,
+   "classificacao": "suspeita"
+  },
+  {
+   "a_partir_de": 0,
+   "classificacao": "baixo risco"
+  }
+ ],
+ "vitima": {
+  "id": "VIT-FP",
+  "titular": "Sonia R. (sintético), 63 anos",
+  "banco": "Banco Amostra S.A.",
+  "quando": "2026-11-30T15:01:00-03:00"
+ },
+ "contas_fora_do_alcance": [],
+ "analises_ia": {},
+ "universo": {
+  "contas": 98,
+  "transacoes": 931
+ },
+ "aviso": "Dados 100% sinteticos gerados por rastro/gerador.py. Nenhuma pessoa, conta ou chave real."
+}

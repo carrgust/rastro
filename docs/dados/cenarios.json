@@ -1,0 +1,17 @@
+[
+ {
+  "id": "falsa-central",
+  "nome": "Golpe da falsa central",
+  "valor": 8000.0
+ },
+ {
+  "id": "falso-parente",
+  "nome": "Golpe do falso parente",
+  "valor": 3500.0
+ },
+ {
+  "id": "falsa-venda",
+  "nome": "Golpe da falsa venda",
+  "valor": 1200.0
+ }
+]

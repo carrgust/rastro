@@ -1,0 +1,53 @@
+{
+  "_sobre": "Análises redigidas por IA de linguagem, offline, antes da demo, e gravadas aqui. Não há chamada de API ao vivo. Os campos entre chaves são preenchidos pelo motor determinístico na exportação, então todo número vem do motor. A decisão é sempre do analista.",
+  "falsa-central": {
+    "FC-L1": {
+      "titulo": "Conta recebedora original (nível 1)",
+      "texto": [
+        "A vítima, cliente há 14 anos, relatou ter recebido ligação de uma falsa central de segurança e transferido {valor_golpe} para uma suposta conta segura. A chave usada foi {chave}, no {banco}. É a mesma chave capturada pela Isca durante a ligação do golpista.",
+        "A conta recebeu {recebido} às {hora} e, em poucos minutos, distribuiu o valor para três contas em instituições diferentes. Os sinais observados pelo motor foram: {sinais}. A pontuação de mula é {score} de 100, classificação {classificacao}.",
+        "Resta {bloqueavel} rastreado nesta conta. Recomendo {recomendacao}, notificação da instituição recebedora pelo MED 2.0 e abertura de devoluções nas contas dos níveis seguintes, já que o dinheiro foi pulverizado."
+      ]
+    },
+    "FC-2A": {
+      "titulo": "Conta de passagem com saldo parado (nível 2)",
+      "texto": [
+        "Esta conta recebeu {recebido} rastreados da conta recebedora original às {hora}. Repassou uma parte para o nível 3 e o restante continua parado, o que costuma anteceder um saque em espécie.",
+        "Sinais: {sinais}. Pontuação {score} de 100, {classificacao}.",
+        "Saldo rastreado ainda bloqueável: {bloqueavel}. É a conta com maior valor recuperável neste momento. Recomendo {recomendacao} antes que o saldo seja sacado."
+      ]
+    },
+    "FC-2C": {
+      "titulo": "Conta antiga com comportamento de conta alugada (nível 2)",
+      "texto": [
+        "Diferente das demais, esta conta tem mais de quatro anos e por isso não dispara o sinal de conta nova. Ela estava praticamente parada e, ao receber {recebido} rastreados às {hora}, gastou quase tudo em minutos numa loja de eletrônicos.",
+        "Sinais: {sinais}. Pontuação {score} de 100, {classificacao}. O padrão é compatível com conta alugada ou vendida, mas o titular pode ser vítima de engenharia social. Por isso a recomendação não é automática.",
+        "Saldo rastreado: {bloqueavel}. Recomendo {recomendacao}: contato com o titular e verificação de acesso recente por dispositivo novo antes de qualquer medida definitiva."
+      ]
+    },
+    "PJ03": {
+      "titulo": "Loja de eletrônicos: provável terceiro de boa-fé (nível 3)",
+      "texto": [
+        "A loja recebeu {recebido} rastreados como pagamento de um celular comprado pela conta do nível 2. É uma empresa antiga, com movimento diário regular, e o motor não encontrou nenhum sinal de mula (pontuação {score} de 100).",
+        "O MED não pode ser usado contra terceiros de boa-fé. Bloquear esta conta prejudicaria um comerciante legítimo e não devolveria dinheiro à vítima de forma regular.",
+        "Recomendo {recomendacao}. Os dados da venda (aparelho, nota fiscal e endereço de entrega) podem levar à identificação de quem está por trás das contas laranja."
+      ]
+    },
+    "FC-4B": {
+      "titulo": "Conta no nível 4 aguardando saque",
+      "texto": [
+        "Quatro transferências depois do golpe, esta conta recebeu {recebido} rastreados às {hora}. Ela não repassou o valor: o saldo segue parado, típico de conta preparada para saque em espécie.",
+        "Sinais: {sinais}. Pontuação {score} de 100, {classificacao}. O sinal de origem suspeita pesa aqui: o dinheiro veio de uma conta que o motor já classificou como mula provável.",
+        "Bloqueável agora: {bloqueavel}. Recomendo {recomendacao}. Sem o rastreio em cinco níveis do MED 2.0, esta conta nunca seria alcançada."
+      ]
+    },
+    "FC-5A": {
+      "titulo": "Última camada alcançável (nível 5)",
+      "texto": [
+        "Esta é a quinta camada, o limite do rastreio do MED 2.0. A conta recebeu {recebido} rastreados às {hora} e mantém {bloqueavel} parados.",
+        "Sinais: {sinais}. Pontuação {score} de 100, {classificacao}. Depois deste nível o mecanismo não alcança mais o dinheiro, então qualquer saída desta conta é perda definitiva para a vítima.",
+        "Recomendo {recomendacao} com prioridade, e registro no relatório de que a conta tem perfil de última etapa antes do saque."
+      ]
+    }
+  }
+}
