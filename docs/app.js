@@ -40,18 +40,68 @@
   });
 
   // ------------------------------------------------------------ botões
-  document.querySelectorAll("#cenarios button").forEach((b) => b.addEventListener("click", () => iniciar(b.dataset.cenario)));
+  document.querySelectorAll("button[data-cenario]").forEach((b) => b.addEventListener("click", () => { pararAuto(); iniciar(b.dataset.cenario); }));
+  $("btn-assistir").onclick = assistir;
   $("btn-pausa").onclick = () => { if (!S) return; S.pausado = !S.pausado; $("btn-pausa").textContent = S.pausado ? "▶ Continuar" : "❚❚ Pausar"; };
   $("btn-vel").onclick = () => { if (!S) return; S.vel = S.vel === 1 ? 2 : S.vel === 2 ? 4 : 1; $("btn-vel").textContent = `Velocidade ${S.vel}x`; };
-  $("btn-reiniciar").onclick = () => S && iniciar(S.caso.cenario.id);
+  $("btn-reiniciar").onclick = () => { pararAuto(); S && iniciar(S.caso.cenario.id); };
   $("btn-todos").onclick = () => { const p = proximoDaFila(); if (p) abrirCaso(p); };
   $("modal-fechar").onclick = fecharModal;
   $("modal").addEventListener("click", (e) => { if (e.target.id === "modal") fecharModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharModal(); });
   window.addEventListener("resize", () => S && posicionar());
 
-  const inicial = new URLSearchParams(location.search).get("cenario");
-  if (inicial) iniciar(inicial);
+  const qs = new URLSearchParams(location.search);
+  const inicial = qs.get("cenario");
+
+  // ------------------------------------------------------------ modo apresentação ("assistir em 60s")
+  let auto = null;
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  function legenda(html, parar = true) {
+    const a = $("apresentacao");
+    a.hidden = !html;
+    a.innerHTML = html + (parar && html ? '<br><button type="button" id="btn-parar-auto">Parar e investigar eu mesmo</button>' : "");
+    const b = $("btn-parar-auto"); if (b) b.onclick = pararAuto;
+  }
+  function pararAuto() {
+    if (!auto) return;
+    auto.cancelado = true; auto = null;
+    if (S) { S.pausado = false; $("btn-pausa").textContent = "❚❚ Pausar"; }
+    legenda("");
+  }
+  async function assistir() {
+    pararAuto();
+    const meu = (auto = { cancelado: false });
+    const vivo = () => !meu.cancelado && auto === meu;
+    await iniciar("falsa-central");
+    legenda("<b>1/4 · O golpe.</b> Uma idosa cai na falsa central e faz um Pix de R$ 8.000. Em 28 minutos o dinheiro passa por 11 contas laranja.");
+    while (vivo() && S.fase === "golpe") await espera(200);
+    if (!vivo()) return;
+    S.pausado = true;
+    legenda("<b>2/4 · A contestação.</b> O motor determinístico monta o caso: R$ 6.174,66 ainda parados nos níveis 2 a 5. O MED antigo só olharia a 1ª conta, com R$ 153,94.");
+    await espera(4500); if (!vivo()) return;
+    const p1 = proximoDaFila();
+    if (p1) {
+      abrirCaso(p1);
+      legenda("<b>3/4 · O caso MED.</b> Cada ponto da pontuação aponta para um fato do extrato. A IA só redige. Quem decide é o analista.");
+      await espera(6000); if (!vivo()) return;
+      bloquear(p1); fecharModal();
+    }
+    legenda("<b>3/4 · A fila.</b> O analista concorda e bloqueia conta por conta, da que vai sumir primeiro para a última.");
+    let p;
+    while (vivo() && (p = proximoDaFila())) { await espera(1100); if (!vivo()) return; bloquear(p); }
+    if (!vivo()) return;
+    legenda("<b>4/4 · O relógio volta a correr.</b> As mulas tentam sacar e encontram o saldo bloqueado. A loja que vendeu de boa-fé nunca entra na fila.");
+    S.vel = 4; $("btn-vel").textContent = "Velocidade 4x";
+    S.pausado = false;
+    while (vivo() && S.fase !== "fim") await espera(250);
+    if (!vivo()) return;
+    legenda(`<b>Resultado.</b> ${brl(S.recuperado)} de volta para a vítima contra ${brl(153.94)} do MED antigo. Agora clique em qualquer conta do grafo e investigue você mesmo.`, false);
+    auto = null;
+    $("fim").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  if (qs.has("assistir")) assistir();
+  else if (inicial) iniciar(inicial);
 
   // ------------------------------------------------------------ simulação
   async function iniciar(id) {
@@ -259,6 +309,7 @@
   }
 
   function atualizarPainel() {
+    if (S.fase !== "golpe") $("btn-todos").hidden = !proximoDaFila();
     $("relogio").textContent = fmtHora(S.t);
     const min = Math.round((S.t - S.tc) / 60e3);
     $("relogio-sub").textContent = S.fase === "golpe" ? "reencenando o golpe" : `contestação + ${min} min${S.fase === "fim" ? " (fim)" : ""}`;
@@ -285,7 +336,11 @@
     $("fila").innerHTML = filaOrdenada().map((c) => `<li data-id="${c.id}"><span class="n">${c.ordem_bloqueio || "·"}</span>
       <span>${c.id} <span class="tag">nível ${c.nivel} · ${c.terceiro_boa_fe ? "boa-fé, não bloquear" : c.classificacao + " " + c.score}</span></span>
       <span class="v"></span></li>`).join("");
-    $("fila").querySelectorAll("li").forEach((li) => (li.onclick = () => abrirCaso(li.dataset.id)));
+    $("fila").querySelectorAll("li").forEach((li) => {
+      li.tabIndex = 0; li.setAttribute("role", "button");
+      li.onclick = () => abrirCaso(li.dataset.id);
+      li.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirCaso(li.dataset.id); } };
+    });
     atualizarFila();
   }
 
@@ -347,6 +402,8 @@
       <div class="acoes">${acoes}</div>
       <p class="nota">Se a devolução for procedente, o MED 2.0 prevê o dinheiro de volta à vítima em até 11 dias após a contestação.</p>`;
     $("modal").hidden = false;
+    ultimoFoco = document.activeElement;
+    $("modal").querySelector(".modal-caixa").focus({ preventScroll: true });
     const sim = $("ac-sim"), nao = $("ac-nao");
     if (sim) sim.onclick = () => { c.terceiro_boa_fe ? (S.decididas[id] = true) : bloquear(id); fecharModal(); };
     if (nao) nao.onclick = () => { S.decididas[id] = true; fecharModal(); };
@@ -363,7 +420,12 @@
     toast(`🔒 ${brl(v)} bloqueados cautelarmente em ${id}. Recuperado até agora: ${brl(S.recuperado)}.`);
   }
 
-  function fecharModal() { $("modal").hidden = true; cy && cy.nodes().removeClass("sel"); }
+  let ultimoFoco = null;
+  function fecharModal() {
+    const aberto = !$("modal").hidden;
+    $("modal").hidden = true; cy && cy.nodes().removeClass("sel");
+    if (aberto && !auto && ultimoFoco && ultimoFoco.focus) ultimoFoco.focus({ preventScroll: true });
+  }
   function fase(html) { $("fase").innerHTML = html; }
   function toast(msg) {
     const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
@@ -372,5 +434,5 @@
   function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
   // gancho para testes e gravação de capturas
-  window.rastro = { estado: () => S, bloquear, abrirCaso, iniciar };
+  window.rastro = { estado: () => S, bloquear, abrirCaso, iniciar, assistir };
 })();

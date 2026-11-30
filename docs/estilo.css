@@ -124,3 +124,31 @@ footer{border-top:1px solid var(--linha);padding:20px 28px;color:var(--sub);font
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0e2a19;border:1px solid var(--blq);color:#bff5cf;padding:12px 18px;border-radius:12px;z-index:60;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 @media (max-width:1000px){.palco{grid-template-columns:1fr}.tres,.cp-grid{grid-template-columns:1fr}.kv{grid-template-columns:1fr 1fr}.hero h2{font-size:28px}}
 @media (max-width:700px){nav a:not(.isca){display:none}.topo{padding:10px 14px}.hero,.palco,.caixa-preta{padding-left:12px;padding-right:12px}#grafo{height:460px}.niveis{font-size:8px;letter-spacing:0}.legenda .dica{margin-left:0}}
+
+/* correções do júri */
+[hidden]{display:none!important}
+.selos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.selos .selo-trilha{margin-bottom:0}
+.selo-sint{display:inline-block;font-size:12px;color:#bff5cf;background:#0e2a19;border:1px solid #1f6b3d;padding:3px 10px;border-radius:999px;font-weight:600}
+.hero h2 .ruim{color:#a3b1cc;text-decoration:line-through;text-decoration-color:#ff3b5c}
+.hero h2 .bom{color:var(--blq)}
+.hero p.um{margin:0 0 18px}
+.cenarios button.secundario{font-size:16px;padding:15px 22px}
+.outros{font-size:14px!important;color:var(--sub)!important;margin:10px 0 0}
+button.link{background:none;border:0;color:#9cc2ff;text-decoration:underline;padding:0;font-size:14px}
+.pular{position:absolute;left:-9999px;top:0;background:var(--ouro);color:#070b14;padding:8px 12px;z-index:100;border-radius:0 0 8px 0;font-weight:700}
+.pular:focus{left:0}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.apresentacao{background:linear-gradient(90deg,#2a1240,#1b2a55);border:1px solid #6d4bb3;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;color:#e9ddff}
+.apresentacao b{color:#fff}
+.apresentacao button{margin-top:6px;background:#0f1628;border:1px solid #6d4bb3;color:#e9ddff;border-radius:8px;padding:4px 10px;font-size:12px}
+@media (max-width:700px){
+  .hero{padding-top:18px}
+  .hero h2{font-size:23px}
+  .hero p.um{font-size:15px}
+  .cenarios button{flex:1 1 100%}
+  .numeros div{min-width:0;padding:10px 14px}
+  .numeros b{font-size:22px}
+  #grafo{height:520px}
+}
+@media (max-width:1000px){.apresentacao{position:fixed;left:8px;right:8px;top:66px;z-index:45;box-shadow:0 10px 30px rgba(0,0,0,.6)}}

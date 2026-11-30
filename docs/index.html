@@ -5,12 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rastro · o detetive do Pix</title>
 <meta name="description" content="Rastro segue o dinheiro de um golpe de Pix por até 5 camadas de contas laranja e entrega ao analista o caso pronto para bloquear no formato do MED 2.0. Dados 100% sintéticos.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#070b14">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Rastro · o detetive do Pix">
+<meta property="og:description" content="Golpe de Pix: o Rastro segue o dinheiro por 5 camadas de contas laranja e entrega ao analista do banco o caso pronto para bloquear no MED 2.0. Demo sem login, dados 100% sintéticos.">
+<meta property="og:url" content="https://carrgust.github.io/rastro/">
+<meta property="og:image" content="https://carrgust.github.io/rastro/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rastro · o detetive do Pix">
+<meta name="twitter:description" content="Segue o dinheiro do golpe de Pix por 5 camadas e entrega ao analista o caso pronto para bloquear no MED 2.0.">
+<meta name="twitter:image" content="https://carrgust.github.io/rastro/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
 </head>
 <body>
+<a class="pular" href="#cenarios">Pular para a demo</a>
 <header class="topo">
   <div class="marca">
     <div class="logo">R</div>
@@ -28,18 +43,21 @@
 
 <section class="hero" id="hero">
   <div class="hero-txt">
-    <span class="selo-trilha">Hack Brasil 2026 · Cibersegurança</span>
-    <h2>O golpista espalha o dinheiro em 28 minutos.<br>O Rastro segue cada centavo por 5 camadas.</h2>
-    <p>Quando alguém cai num golpe de Pix, o Rastro percorre o grafo de transações a partir do Pix contestado, pontua cada conta laranja com sinais explicáveis, calcula quanto ainda dá para bloquear e entrega ao analista o caso pronto no formato do <b>MED 2.0</b>, obrigatório desde 02/02/2026.</p>
+    <div class="selos">
+      <span class="selo-trilha">Hack Brasil 2026 · Cibersegurança</span>
+      <span class="selo-sint" title="Nenhuma pessoa, conta ou chave real. Chaves usam o domínio reservado .invalid.">🧪 Dados 100% sintéticos</span>
+    </div>
+    <h2>Golpe de Pix de R$ 8.000: o MED antigo devolve <span class="ruim">R$ 153,94</span>.<br>O Rastro acha <span class="bom">R$ 6.174,66</span> ainda bloqueáveis.</h2>
+    <p class="um">Para o analista antifraude de bancos, cooperativas e instituições de pagamento: o Rastro segue o dinheiro do golpe por até 5 camadas de contas laranja e entrega o caso pronto para bloquear no <b>MED 2.0</b>, obrigatório desde 02/02/2026. <b>40 vezes mais</b> dinheiro de volta para a vítima neste cenário.</p>
+    <div class="cenarios" id="cenarios">
+      <button class="principal" id="btn-assistir" type="button">▶ Assistir em 60 segundos</button>
+      <button class="secundario" data-cenario="falsa-central" type="button">Investigar eu mesmo</button>
+    </div>
+    <p class="outros">Outros golpes: <button class="link" data-cenario="falso-parente" type="button">falso parente, R$ 3.500</button> · <button class="link" data-cenario="falsa-venda" type="button">falsa venda, R$ 1.200</button></p>
     <div class="numeros">
       <div><b>2,17 mi</b><span>estelionatos registrados em 2024 (FBSP)</span></div>
       <div><b>24 mi</b><span>brasileiros já caíram em golpe de Pix ou boleto (Datafolha)</span></div>
       <div><b>5 níveis</b><span>de rastreio exigidos pelo MED 2.0</span></div>
-    </div>
-    <div class="cenarios" id="cenarios">
-      <button class="principal" data-cenario="falsa-central">▶ Simular golpe da falsa central, R$ 8.000</button>
-      <button data-cenario="falso-parente">Falso parente, R$ 3.500</button>
-      <button data-cenario="falsa-venda">Falsa venda, R$ 1.200</button>
     </div>
     <div class="isca-banner" id="isca-banner" hidden></div>
   </div>
@@ -50,16 +68,16 @@
     <div class="grafo-topo">
       <div>
         <div class="cen-nome" id="cen-nome"></div>
-        <div class="fase" id="fase"></div>
+        <div class="fase" id="fase" aria-live="polite"></div>
       </div>
       <div class="controles">
-        <button id="btn-pausa">❚❚ Pausar</button>
-        <button id="btn-vel">Velocidade 1x</button>
-        <button id="btn-reiniciar">↺ Reiniciar</button>
+        <button id="btn-pausa" type="button">❚❚ Pausar</button>
+        <button id="btn-vel" type="button">Velocidade 1x</button>
+        <button id="btn-reiniciar" type="button">↺ Reiniciar</button>
       </div>
     </div>
     <div class="niveis" id="niveis"></div>
-    <div id="grafo"></div>
+    <div id="grafo" role="img" aria-label="Grafo animado do caminho do dinheiro do golpe, da vítima até o 5º nível de contas. A mesma informação está na fila de bloqueio ao lado."></div>
     <div class="legenda">
       <span><i class="b vit"></i>vítima</span>
       <span><i class="b mula"></i>mula provável</span>
@@ -72,6 +90,7 @@
   </section>
 
   <aside class="painel">
+    <div class="apresentacao" id="apresentacao" hidden role="status" aria-live="polite"></div>
     <div class="relogio"><span id="relogio">14h00</span><small id="relogio-sub"></small></div>
     <div class="contador">
       <small>ainda bloqueáveis</small>
@@ -89,7 +108,7 @@
   </aside>
 </main>
 
-<section class="fim" id="fim" hidden></section>
+<section class="fim" id="fim" hidden aria-live="polite"></section>
 
 <section class="caixa-preta" id="caixa-preta">
   <h2>Por que não é uma caixa preta</h2>
@@ -124,7 +143,7 @@
 </footer>
 
 <div class="modal" id="modal" hidden>
-  <div class="modal-caixa">
+  <div class="modal-caixa" role="dialog" aria-modal="true" aria-label="Caso MED 2.0 da conta" tabindex="-1">
     <button class="fechar" id="modal-fechar" aria-label="Fechar">×</button>
     <div id="modal-corpo"></div>
   </div>
