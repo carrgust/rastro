@@ -2,7 +2,7 @@
 
 **Quando alguém cai num golpe de Pix, o Rastro segue o dinheiro por até 5 camadas de contas laranja e entrega ao analista do banco o caso pronto para bloquear, no formato do MED 2.0.**
 
-[Demo sem login](https://carrgust.github.io/rastro/) · [Começa com a Isca, a Vovó Dalva](https://carrgust.github.io/rastro/isca/) · Hack Brasil 2026, trilha Cibersegurança (detecção de fraude)
+[Demo sem login](https://carrgust.github.io/rastro/) · [Assistir em 60 segundos, sem clicar em nada](https://carrgust.github.io/rastro/?assistir) · [Começa com a Isca, a Vovó Dalva](https://carrgust.github.io/rastro/isca/) · Hack Brasil 2026, trilha Cibersegurança (detecção de fraude)
 
 ![Grafo do golpe da falsa central com a fila do analista](media/03b-grafo-e-fila.png)
 
@@ -38,6 +38,8 @@ docs/isca/           a Isca: a Vovó Dalva prende o golpista na linha e captura 
 tests/               testes do motor com pytest
 media/               capturas da demo geradas com Playwright headless
 ```
+
+**Modo apresentação.** O botão "Assistir em 60 segundos" (ou o link `?assistir`) roda o fluxo inteiro sozinho: o golpe, a contestação, o caso MED aberto, a fila bloqueada pelo analista e o resultado, R$ 6.174,66 recuperados contra R$ 153,94 do MED antigo. Dá para parar a qualquer momento e investigar à mão.
 
 Não há servidor, banco de dados nem chamada de API ao vivo. A demo é um site estático: abre no navegador, sem login e sem instalar nada.
 
