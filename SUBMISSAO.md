@@ -7,7 +7,7 @@ Rascunho. A inscrição e o envio são feitos pelo Gustavo, no painel do Hack Br
 * **Repositório público:** https://github.com/carrgust/rastro
 * **Demo sem login:** https://carrgust.github.io/rastro/
 * **Começa pela Isca:** https://carrgust.github.io/rastro/isca/
-* **Vídeo (até 3 minutos):** a preencher
+* **Vídeo (2min33s, até 3 minutos):** https://carrgust.github.io/rastro/video/rastro-demo.mp4
 
 ## Descrição curta (1 frase)
 
