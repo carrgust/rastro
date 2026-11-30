@@ -4,7 +4,7 @@
     "FC-L1": {
       "titulo": "Conta recebedora original (nível 1)",
       "texto": [
-        "A vítima, cliente há 14 anos, relatou ter recebido ligação de uma falsa central de segurança e transferido {valor_golpe} para uma suposta conta segura. A chave usada foi {chave}, no {banco}. É a mesma chave capturada pela Isca durante a ligação do golpista.",
+        "A vítima, cliente há 14 anos, relatou ter recebido ligação de uma falsa central de segurança e transferido {valor_golpe} para uma suposta conta segura. A chave usada foi {chave}, do {banco}, e é a mesma chave capturada pela Isca durante a ligação do golpista.",
         "A conta recebeu {recebido} às {hora} e, em poucos minutos, distribuiu o valor para três contas em instituições diferentes. Os sinais observados pelo motor foram: {sinais}. A pontuação de mula é {score} de 100, classificação {classificacao}.",
         "Resta {bloqueavel} rastreado nesta conta. Recomendo {recomendacao}, notificação da instituição recebedora pelo MED 2.0 e abertura de devoluções nas contas dos níveis seguintes, já que o dinheiro foi pulverizado."
       ]

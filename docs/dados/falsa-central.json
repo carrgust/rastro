@@ -823,7 +823,7 @@
   "FC-L1": {
    "titulo": "Conta recebedora original (nível 1)",
    "texto": [
-    "A vítima, cliente há 14 anos, relatou ter recebido ligação de uma falsa central de segurança e transferido R$ 8.000,00 para uma suposta conta segura. A chave usada foi golpe.central@exemplo.invalid, no Banco Exemplo S.A.. É a mesma chave capturada pela Isca durante a ligação do golpista.",
+    "A vítima, cliente há 14 anos, relatou ter recebido ligação de uma falsa central de segurança e transferido R$ 8.000,00 para uma suposta conta segura. A chave usada foi golpe.central@exemplo.invalid, do Banco Exemplo S.A., e é a mesma chave capturada pela Isca durante a ligação do golpista.",
     "A conta recebeu R$ 8.000,00 às 14h02 e, em poucos minutos, distribuiu o valor para três contas em instituições diferentes. Os sinais observados pelo motor foram: conta com 9 dias; repassou 99% em 5 min; 3 contas diferentes em até 60 min; 1 transações nos 30 dias anteriores; recebeu 5,7x a renda mensal declarada em 24 h. A pontuação de mula é 75 de 100, classificação mula provável.",
     "Resta R$ 153,94 rastreado nesta conta. Recomendo bloqueio cautelar imediato do saldo rastreado, notificação da instituição recebedora pelo MED 2.0 e abertura de devoluções nas contas dos níveis seguintes, já que o dinheiro foi pulverizado."
    ]
