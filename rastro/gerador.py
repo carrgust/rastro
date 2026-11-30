@@ -61,7 +61,7 @@ class Mundo:
         return cid
 
     def nome(self):
-        return f"{self.rng.choice(PRENOMES)} {self.rng.choice(SOBRENOMES)} (sintetico)"
+        return f"{self.rng.choice(PRENOMES)} {self.rng.choice(SOBRENOMES)} (sintético)"
 
     # transacoes
     def tx(self, origem, destino, valor, quando: datetime, tipo="pix", cenario=None):
@@ -89,8 +89,8 @@ def _ruido_legitimo(m: Mundo, n_contas=70, n_tx=900):
                       round(m.rng.uniform(1500, 9000), 2), "legitima")
         legit.append(cid)
     comercios = []
-    for nome in ["Mercado Bom Preco (sintetico)", "Farmacia Saude Ja (sintetico)", "Posto Via Norte (sintetico)",
-                 "Eletro Centro Celulares (sintetico)", "Padaria Trigo Fino (sintetico)"]:
+    for nome in ["Mercado Bom Preco (sintético)", "Farmacia Saude Ja (sintético)", "Posto Via Norte (sintético)",
+                 "Eletro Centro Celulares (sintético)", "Padaria Trigo Fino (sintético)"]:
         cid = m.conta(f"PJ{len(comercios):02d}", nome, m.rng.choice(BANCOS), m.rng.randint(1500, 7000),
                       90000, round(m.rng.uniform(20000, 60000), 2), "comerciante", tipo="PJ")
         comercios.append(cid)
@@ -109,11 +109,11 @@ def _falsa_central(m: Mundo, legit, comercios):
     c = "falsa-central"
     t = lambda minutos: BASE + timedelta(minutes=minutos)
     eletro = "PJ03"
-    v = m.conta("VIT-FC", "Maria das Dores (sintetico), 71 anos", "Cooperativa Modelo de Credito", 14 * 365, 3100, 11250.0, "vitima")
-    l1 = m.conta("FC-L1", "Rafael T. (sintetico)", BANCO_ISCA, 9, 1412, 35.0, "mula", chave=CHAVE_ISCA)
+    v = m.conta("VIT-FC", "Maria das Dores (sintético), 71 anos", "Cooperativa Modelo de Credito", 14 * 365, 3100, 11250.0, "vitima")
+    l1 = m.conta("FC-L1", "Rafael T. (sintético)", BANCO_ISCA, 9, 1412, 35.0, "mula", chave=CHAVE_ISCA)
     a2 = m.conta("FC-2A", m.nome(), "Banco Ficticio Digital", 21, 1412, 12.0, "mula")
     b2 = m.conta("FC-2B", m.nome(), "Instituicao de Pagamento Teste", 33, 1600, 48.0, "mula")
-    c2 = m.conta("FC-2C", "Joana P. (sintetico), conta aberta ha 4 anos", "Banco Simulado do Sul", 4 * 365, 2100, 61.0, "mula_alugada")
+    c2 = m.conta("FC-2C", "Joana P. (sintético), conta aberta ha 4 anos", "Banco Simulado do Sul", 4 * 365, 2100, 61.0, "mula_alugada")
     a3 = m.conta("FC-3A", m.nome(), "Banco Amostra S.A.", 12, 1412, 9.0, "mula")
     b3 = m.conta("FC-3B", m.nome(), "Banco Ficticio Digital", 6, 1412, 20.0, "mula")
     a4 = m.conta("FC-4A", m.nome(), "Instituicao de Pagamento Teste", 15, 1412, 5.0, "mula")
@@ -155,7 +155,7 @@ def _falsa_central(m: Mundo, legit, comercios):
 def _falso_parente(m: Mundo, legit, comercios):
     c = "falso-parente"
     t = lambda minutos: BASE + timedelta(minutes=minutos)
-    v = m.conta("VIT-FP", "Sonia R. (sintetico), 63 anos", "Banco Amostra S.A.", 9 * 365, 4200, 6400.0, "vitima")
+    v = m.conta("VIT-FP", "Sonia R. (sintético), 63 anos", "Banco Amostra S.A.", 9 * 365, 4200, 6400.0, "vitima")
     l1 = m.conta("FP-L1", m.nome(), "Banco Ficticio Digital", 5, 1412, 0.0, "mula", chave="filho.novo.numero@exemplo.invalid")
     a2 = m.conta("FP-2A", m.nome(), "Instituicao de Pagamento Teste", 27, 1412, 18.0, "mula")
     b2 = m.conta("FP-2B", m.nome(), "Banco Exemplo S.A.", 11, 1412, 0.0, "mula")
@@ -175,9 +175,9 @@ def _falso_parente(m: Mundo, legit, comercios):
 def _falsa_venda(m: Mundo, legit, comercios):
     c = "falsa-venda"
     t = lambda minutos: BASE + timedelta(minutes=minutos)
-    v = m.conta("VIT-FV", "Caio M. (sintetico), 24 anos", "Banco Ficticio Digital", 3 * 365, 2800, 2100.0, "vitima")
-    l1 = m.conta("FV-L1", "Loja Oferta Facil ME (sintetico)", "Instituicao de Pagamento Teste", 16, 3000, 40.0, "mula",
-                 chave="12.345.678/0001-00 (CNPJ sintetico)", tipo="PJ")
+    v = m.conta("VIT-FV", "Caio M. (sintético), 24 anos", "Banco Ficticio Digital", 3 * 365, 2800, 2100.0, "vitima")
+    l1 = m.conta("FV-L1", "Loja Oferta Facil ME (sintético)", "Instituicao de Pagamento Teste", 16, 3000, 40.0, "mula",
+                 chave="12.345.678/0001-00 (CNPJ sintético)", tipo="PJ")
     a2 = m.conta("FV-2A", m.nome(), "Banco Amostra S.A.", 22, 1412, 10.0, "mula")
     for k in range(4):  # outras vitimas pagando o mesmo anuncio falso
         m.tx(legit[20 + k], l1, round(900 + 37 * k, 2), t(-300 + 40 * k))

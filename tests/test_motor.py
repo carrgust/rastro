@@ -31,8 +31,8 @@ def test_gerador_e_deterministico():
 
 def test_dados_sao_sinteticos(mundo):
     for c in mundo["contas"].values():
-        assert "sintetico" in c["titular"] or c["id"].startswith(("FC-", "FP-", "FV-"))
-        assert c["chave_pix"].endswith(".invalid") or "sintetico" in c["chave_pix"]
+        assert "sintético" in c["titular"] or c["id"].startswith(("FC-", "FP-", "FV-"))
+        assert c["chave_pix"].endswith(".invalid") or "sintético" in c["chave_pix"]
 
 
 def test_pesos_somam_100():
@@ -91,7 +91,7 @@ def test_mulas_detectadas_e_loja_poupada(mundo, central):
             assert c["score"] >= 35, c["id"]
         if papel == "comerciante":
             assert c["terceiro_boa_fe"] and c["prioridade"] == 0
-    assert conta(central, "FC-L1")["classificacao"] == "mula provavel"
+    assert conta(central, "FC-L1")["classificacao"] == "mula provável"
 
 
 def test_conta_antiga_alugada_fica_suspeita(central):
@@ -136,7 +136,7 @@ def test_todos_os_cenarios(mundo, cid):
 
 
 def test_classificar():
-    assert classificar(60) == "mula provavel"
+    assert classificar(60) == "mula provável"
     assert classificar(35) == "suspeita"
     assert classificar(10) == "baixo risco"
 

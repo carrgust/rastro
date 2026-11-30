@@ -16,15 +16,15 @@ MAX_NIVEIS = 5
 
 # sinal: (peso, descricao publica)
 SINAIS = {
-    "conta_nova":          (20, "Conta aberta ha menos de 90 dias quando recebeu o dinheiro"),
-    "repasse_rapido":      (20, "Repassou 80% ou mais do valor rastreado em ate 30 minutos"),
-    "origem_suspeita":     (15, "Recebeu o dinheiro rastreado de uma conta ja classificada como mula provavel"),
-    "historico_ralo":      (15, "Menos de 5 transacoes nos 30 dias anteriores"),
-    "pulverizacao":        (10, "Espalhou o dinheiro para 3 ou mais contas em ate 60 minutos"),
-    "saque_em_especie":    (10, "Sacou em especie ate 24 horas depois de receber"),
+    "conta_nova":          (20, "Conta aberta há menos de 90 dias quando recebeu o dinheiro"),
+    "repasse_rapido":      (20, "Repassou 80% ou mais do valor rastreado em até 30 minutos"),
+    "origem_suspeita":     (15, "Recebeu o dinheiro rastreado de uma conta já classificada como mula provável"),
+    "historico_ralo":      (15, "Menos de 5 transações nos 30 dias anteriores"),
+    "pulverizacao":        (10, "Espalhou o dinheiro para 3 ou mais contas em até 60 minutos"),
+    "saque_em_especie":    (10, "Sacou em espécie até 24 horas depois de receber"),
     "renda_incompativel":  (10, "Recebeu em 24 horas mais que a renda mensal declarada"),
 }
-FAIXAS = [(60, "mula provavel"), (35, "suspeita"), (0, "baixo risco")]
+FAIXAS = [(60, "mula provável"), (35, "suspeita"), (0, "baixo risco")]
 
 
 def _t(s: str) -> datetime:
@@ -83,10 +83,10 @@ def _propagar(mundo: dict, tx_id: str, ate: datetime, max_niveis: int, registrar
             if tx["tipo"] == "saque" or d is None:
                 sacado += parte
                 aresta["para"] = None
-                aresta["destino_final"] = "saque em especie"
+                aresta["destino_final"] = "saque em espécie"
             elif n > max_niveis:
                 fora += parte
-                aresta["destino_final"] = "fora do alcance do MED (nivel 6 ou mais)"
+                aresta["destino_final"] = "fora do alcance do MED (nível 6 ou mais)"
             else:
                 nivel[d] = min(nivel.get(d, n), n)
                 rast[d] = rast.get(d, 0) + parte
@@ -126,11 +126,11 @@ def sinais_da_conta(mundo: dict, cid: str, desde: str, ate: datetime, recebido_r
 
     destinos = {t["destino"] for t in saidas if t["destino"] and _t(t["quando"]) <= t0 + timedelta(minutes=60)}
     if len(destinos) >= 3:
-        out.append(("pulverizacao", f"{len(destinos)} contas diferentes em ate 60 min"))
+        out.append(("pulverizacao", f"{len(destinos)} contas diferentes em até 60 min"))
 
     antes = [t for t in txs if t0 - timedelta(days=30) <= _t(t["quando"]) < t0]
     if len(antes) < 5:
-        out.append(("historico_ralo", f"{len(antes)} transacoes nos 30 dias anteriores"))
+        out.append(("historico_ralo", f"{len(antes)} transações nos 30 dias anteriores"))
 
     saques = [t for t in saidas if t["tipo"] == "saque" and _t(t["quando"]) <= t0 + timedelta(hours=24)]
     if saques:
@@ -177,17 +177,17 @@ def rastrear(mundo: dict, tx_id: str, agora: str, max_niveis: int = MAX_NIVEIS) 
         boa_fe = eh_terceiro_boa_fe(mundo, cid, score, ate)
         repasse = any(s["sinal"] == "repasse_rapido" for s in sinais)
         if boa_fe:
-            rec_txt, prioridade = "nao bloquear: provavel terceiro de boa-fe; pedir dados da venda a instituicao", 0.0
+            rec_txt, prioridade = "não bloquear: provável terceiro de boa-fé; pedir à instituição os dados da venda", 0.0
         elif bloq == 0:
-            rec_txt, prioridade = "sem saldo rastreado: incluir no relatorio e seguir as saidas", 0.0
+            rec_txt, prioridade = "sem saldo rastreado: incluir no relatório e seguir as saídas", 0.0
         else:
             prioridade = round(bloq / 100 * score / 100 * (1.5 if repasse else 1.0), 2)
             if score >= 60:
                 rec_txt = "bloqueio cautelar imediato do saldo rastreado"
             elif score >= 35:
-                rec_txt = "bloqueio cautelar com analise reforcada"
+                rec_txt = "bloqueio cautelar com análise reforçada"
             else:
-                rec_txt = "monitorar; bloqueio so com evidencia adicional"
+                rec_txt = "monitorar; bloqueio só com evidência adicional"
         c = mundo["contas"][cid]
         contas.append({
             "id": cid, "titular": c["titular"], "banco": c["banco"], "chave_pix": c["chave_pix"], "tipo": c["tipo"],
