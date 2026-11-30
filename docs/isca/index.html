@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISCA · Vovó Dalva prende o golpista na linha · Rastro</title>
+<meta name="description" content="A Vovó Dalva, uma IA com voz de idosa, segura o golpista da falsa central e arranca a chave Pix laranja. O motor determinístico extrai os dados e um analista humano confirma o bloqueio.">
+<link rel="stylesheet" href="isca.css">
+</head>
+<body>
+<header class="hero">
+  <div class="marca"><span class="logo">◎</span> RASTRO <span class="sep">/</span> <b>ISCA</b></div>
+  <h1>A vovó que <em>prende o golpista</em> na linha.</h1>
+  <p class="lead">A Vovó Dalva é uma IA com voz de idosa que atende a ligação da falsa central do banco. Ela procura os óculos, pergunta do neto, pede para repetir. Enquanto ele perde tempo, o motor do Rastro arranca a chave Pix laranja para onde o dinheiro iria.</p>
+  <div class="numeros">
+    <div><strong>139 mil</strong><span>registros do golpe da falsa central no 1º semestre de 2025</span></div>
+    <div><strong>+195,7%</strong><span>de alta no período, segundo a Febraban</span></div>
+    <div><strong>R$ 6.200</strong><span>de prejuízo médio por ligação que dá certo</span></div>
+  </div>
+</header>
+
+<nav class="abas" role="tablist">
+  <button class="aba ativa" data-aba="ligacao" role="tab">▶ Ouvir a ligação</button>
+  <button class="aba" data-aba="golpista" role="tab">⌨ Você é o golpista</button>
+</nav>
+
+<main class="grade">
+  <section class="palco">
+    <!-- modo ligação -->
+    <div id="modo-ligacao" class="modo">
+      <div class="player">
+        <button id="play" class="play" aria-label="Tocar ligação">▶</button>
+        <div class="player-meio">
+          <div class="player-titulo" id="player-titulo-txt">Ligação simulada · falsa central do “Banco Exemplo”</div>
+          <div class="barra" id="barra"><div class="barra-cheia" id="barra-cheia"></div><div class="marcos" id="marcos"></div></div>
+          <div class="player-tempo"><span id="tempo-atual">0:00</span><span id="tempo-total">1:36</span></div>
+        </div>
+        <button id="vel" class="vel" title="Velocidade">1x</button>
+      </div>
+      <audio id="audio" src="ligacao-vovo-dalva.mp3" preload="auto"></audio>
+      <div class="legenda" id="legenda" aria-live="polite">
+        <div class="legenda-quem" id="legenda-quem">Aperte play</div>
+        <div class="legenda-texto" id="legenda-texto">Um golpista liga se passando pelo banco. Quem atende é a Vovó Dalva.</div>
+      </div>
+      <ol class="transcricao" id="transcricao"></ol>
+    </div>
+
+    <!-- modo golpista -->
+    <div id="modo-golpista" class="modo oculto">
+      <div class="aviso-jurado">Você é o falso gerente. Tente arrancar um Pix da Vovó Dalva. Use só dados fictícios: as respostas dela seguem um roteiro ramificado por palavras-chave, e o motor extrai tudo ao vivo.</div>
+      <div class="chat" id="chat"></div>
+      <div class="sugestoes" id="sugestoes">
+        <button>Aqui é da central de segurança do Banco Exemplo, é urgente!</button>
+        <button>Vamos fazer um estorno para uma conta protegida.</button>
+        <button>Faz um Pix de R$ 5.000 para a chave laranja.teste@exemplo.invalid no Banco Ficticio S.A.</button>
+      </div>
+      <form class="entrada" id="form-golpista" autocomplete="off">
+        <input id="campo-golpista" placeholder="Digite como o golpista…" maxlength="400">
+        <button type="submit">Falar</button>
+      </form>
+    </div>
+  </section>
+
+  <aside class="paineis">
+    <div class="painel painel-tempo">
+      <div class="painel-titulo">Tempo do golpista desperdiçado</div>
+      <div class="relogio" id="relogio">00:00</div>
+      <div class="painel-sub" id="relogio-sub">Cada segundo com a vovó é um segundo longe de uma vítima real.</div>
+    </div>
+
+    <div class="painel">
+      <div class="painel-titulo">Etapa do roteiro do golpe <span class="tag motor">motor</span></div>
+      <ol class="etapas" id="etapas">
+        <li data-etapa="urgencia"><span class="bolinha"></span><div><b>Urgência</b><small>“é urgente”, “em dez minutos some”</small></div><time></time></li>
+        <li data-etapa="falso_estorno"><span class="bolinha"></span><div><b>Falso estorno</b><small>“conta protegida”, “o banco devolve”</small></div><time></time></li>
+        <li data-etapa="pedido_pix"><span class="bolinha"></span><div><b>Pedido de Pix</b><small>chave, valor e banco de destino</small></div><time></time></li>
+      </ol>
+    </div>
+
+    <div class="painel">
+      <div class="painel-titulo">Dados extraídos <span class="tag motor">motor determinístico</span></div>
+      <dl class="dados">
+        <div id="d-chave"><dt>Chave Pix</dt><dd>aguardando…</dd><small></small></div>
+        <div id="d-banco"><dt>Banco de destino</dt><dd>aguardando…</dd><small></small></div>
+        <div id="d-valor"><dt>Valor pedido</dt><dd>aguardando…</dd><small></small></div>
+        <div id="d-alegado" class="secundario"><dt>Banco que ele imita</dt><dd>aguardando…</dd><small></small></div>
+      </dl>
+      <div class="nota-motor">Regex e regras fixas em JavaScript (<a href="motor.js">motor.js</a>). A IA só fala pela vovó: ela nunca decide o que é chave, banco ou valor.</div>
+    </div>
+  </aside>
+</main>
+
+<section class="fila" id="fila">
+  <div class="fila-cab">
+    <h2>Fila do analista</h2>
+    <p>Nada entra na lista de bloqueio sem um humano. O analista confere o que o motor extraiu e confirma.</p>
+  </div>
+  <div class="fila-corpo">
+    <div class="caso vazio" id="caso">
+      <div class="caso-vazio-txt">Nenhuma chave capturada ainda. Toque a ligação ou faça o papel do golpista.</div>
+      <div class="caso-conteudo">
+        <div class="caso-topo"><span class="tag alerta">suspeita · falsa central</span><span class="caso-id" id="caso-id"></span></div>
+        <div class="caso-chave" id="caso-chave"></div>
+        <div class="caso-linha"><span id="caso-banco"></span><span id="caso-valor"></span></div>
+        <ul class="caso-evid" id="caso-evid"></ul>
+        <div class="caso-acoes">
+          <button id="confirmar" class="btn-confirma">✓ Confirmar chave e bloquear</button>
+          <button id="descartar" class="btn-descarta">Descartar</button>
+        </div>
+      </div>
+    </div>
+    <div class="bloqueio">
+      <div class="painel-titulo">Lista de bloqueio <span class="tag humano">confirmado por humano</span></div>
+      <ul id="lista-bloqueio" class="lista-bloqueio"><li class="vazia">vazia</li></ul>
+      <div class="bloqueio-acoes">
+        <a id="seguir" class="btn-rastro desativado" href="../index.html?cenario=falsa-central">Seguir o dinheiro no Rastro →</a>
+        <a class="btn-json" href="chave-capturada.json" download>Baixar chave-capturada.json</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <p><b>Dados 100% sintéticos</b> (regulamento do Hack Brasil, item 6.9). A chave usa o domínio reservado <code>.invalid</code>, o “Banco Exemplo S.A.” não existe e as vozes são sintetizadas localmente.</p>
+  <p>Inspirado em iniciativas reais: <a href="https://news.virginmediao2.co.uk/o2-unveils-daisy-the-ai-granny-wasting-scammers-time/" target="_blank" rel="noopener">Daisy, a vovó de IA da O2</a> no Reino Unido, e a <a href="https://www.commbank.com.au/articles/newsroom/2025/06/apate-ai.html" target="_blank" rel="noopener">Apate.ai com o Commonwealth Bank</a> na Austrália. O Rastro vai além: a conversa vira ponto de partida para seguir o dinheiro pelas contas laranja.</p>
+</footer>
+
+<script src="transcricao.js"></script>
+<script src="motor.js"></script>
+<script src="isca.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+[
+ {
+  "quem": "golpista",
+  "etapa": "abertura",
+  "texto": "Boa tarde, falo com a dona Dalva? Aqui é o Marcos, gerente da central de segurança do Banco Exemplo.",
+  "fala": "Boa tarde, falo com a dona Dalva? Aqui é o Marcos, gerente da central de segurança do Banco Exemplo."
+ },
+ {
+  "quem": "vovo",
+  "etapa": "abertura",
+  "texto": "Marquinhos? Neto da Cida? Ai, meu filho, que bom que você ligou, faz tanto tempo!",
+  "fala": "Marquinho? Neto da Cida? Ai, meu filho, que bom que você ligou, faz tanto tempo!"
+ },
+ {
+  "quem": "golpista",
+  "etapa": "urgencia",
+  "texto": "Não, senhora, eu sou do banco. Identificamos uma compra suspeita agora há pouco no seu cartão. É urgente, precisamos agir agora.",
+  "fala": "Não, senhora, eu sou do banco. Identificamos uma compra suspeita agora há pouco no seu cartão. É urgente, precisamos agir agora."
+ },
+ {
+  "quem": "vovo",
+  "etapa": "urgencia",
+  "texto": "Urgente? Espera, deixa eu achar os óculos. Estavam aqui na cabeça. Não, isso é o pente.",
+  "fala": "Urgente? Espera, deixa eu achar os óculos. Estavam aqui na cabeça. Não, isso é o pente."
+ },
+ {
+  "quem": "golpista",
+  "etapa": "urgencia",
+  "texto": "Senhora, foi uma compra de quatro mil e trezentos reais numa loja de eletrônicos. Se não bloquear em dez minutos, o dinheiro some.",
+  "fala": "Senhora, foi uma compra de quatro mil e trezentos reais numa loja de eletrônicos. Se não bloquear em dez minutos, o dinheiro some."
+ },
+ {
+  "quem": "vovo",
+  "etapa": "urgencia",
+  "texto": "Quatro mil? Nossa Senhora! Repete, meu filho, que eu não ouvi direito.",
+  "fala": "Quatro mil? Nossa Senhora! Repete, meu filho, que eu não ouvi direito."
+ },
+ {
+  "quem": "golpista",
+  "etapa": "falso_estorno",
+  "texto": "Calma, senhora. Vamos fazer um estorno de segurança. A senhora transfere o saldo para uma conta protegida e o banco devolve tudo hoje.",
+  "fala": "Calma, senhora. Vamos fazer um estorno de segurança. A senhora transfere o saldo para uma conta protegida e o banco devolve tudo hoje."
+ },
+ {
+  "quem": "vovo",
+  "etapa": "falso_estorno",
+  "texto": "Estorno? Fala mais devagar, que o aparelho do ouvido está com a pilha fraca. Esto o quê?",
+  "fala": "Estorno? Fala mais devagar, que o aparelho do ouvido está com a pilha fraca. Esto o quê?"
+ },
+ {
+  "quem": "golpista",
+  "etapa": "falso_estorno",
+  "texto": "É uma devolução, dona Dalva. O dinheiro fica guardado e volta para a senhora.",
+  "fala": "É uma devolução, dona Dalva. O dinheiro fica guardado e volta para a senhora."
+ },
+ {
+  "quem": "vovo",
+  "etapa": "falso_estorno",
+  "texto": "Ah, tipo a poupança. Meu falecido Arlindo dizia: Dalva, não confia em ninguém. Mas você parece um bom moço.",
+  "fala": "Ah, tipo a poupança. Meu falecido Arlindo dizia: Dalva, não confia em ninguém. Mas você parece um bom moço."
+ },
+ {
+  "quem": "golpista",
+  "etapa": "pedido_pix",
+  "texto": "Isso. Abre o aplicativo e faz um Pix de oito mil reais para a chave de segurança. Anota aí.",
+  "fala": "Isso. Abre o aplicativo e faz um Pix de oito mil reais para a chave de segurança. Anota aí."
+ },
+ {
+  "quem": "vovo",
+  "etapa": "pedido_pix",
+  "texto": "Oito mil? Espera que vou pegar a caneta. Essa não pega. Pronto, achei uma azul. Pode falar.",
+  "fala": "Oito mil? Espera que vou pegar a caneta. Essa não pega. Pronto, achei uma azul. Pode falar."
+ },
+ {
+  "quem": "golpista",
+  "etapa": "pedido_pix",
+  "texto": "A chave é golpe ponto central, arroba, exemplo ponto invalid. No Banco Exemplo S.A.",
+  "fala": "A chave é golpe ponto central, arroba, exemplo ponto invalid. No Banco Exemplo esse a"
+ },
+ {
+  "quem": "vovo",
+  "etapa": "pedido_pix",
+  "texto": "Golpe ponto central? Que nome engraçado para um banco. Repete o banco, meu filho, devagarinho.",
+  "fala": "Golpe ponto central? Que nome engraçado para um banco. Repete o banco, meu filho, devagarinho."
+ },
+ {
+  "quem": "golpista",
+  "etapa": "pedido_pix",
+  "texto": "Banco Exemplo S.A. Valor de oito mil reais. Rápido, senhora, o tempo está acabando.",
+  "fala": "Banco Exemplo esse a Valor de oito mil reais. Rápido, senhora, o tempo está acabando."
+ },
+ {
+  "quem": "vovo",
+  "etapa": "encerramento",
+  "texto": "Anotei tudinho. Agora espera só um minutinho que o bolo de fubá está queimando, tá? Não desliga, viu?",
+  "fala": "Anotei tudinho. Agora espera só um minutinho que o bolo de fubá está queimando, tá? Não desliga, viu?"
+ },
+ {
+  "quem": "golpista",
+  "etapa": "encerramento",
+  "texto": "Dona Dalva? Dona Dalva? Alô?",
+  "fala": "Dona Dalva? Dona Dalva? Alô?"
+ }
+]
