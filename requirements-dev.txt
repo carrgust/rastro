@@ -1,0 +1,2 @@
+# Só para testes. O motor e o exportador usam apenas a biblioteca padrão do Python.
+pytest>=8

@@ -33,7 +33,7 @@ rastro/gerador.py    gerador de transações Pix 100% sintéticas (3 tipologias 
 rastro/motor.py      motor determinístico em Python puro: busca, pontuação, bloqueável e prioridade
 rastro/analises.json análises MED redigidas por IA offline, com campos preenchidos pelo motor
 scripts/exportar.py  roda o motor e exporta docs/dados/*.json para o front
-docs/                front estático (HTML, CSS, JS e Cytoscape.js via CDN), publicado no GitHub Pages
+docs/                front estático (HTML, CSS, JS e Cytoscape.js 3.30.2 em docs/vendor), publicado no GitHub Pages
 docs/isca/           a Isca: a Vovó Dalva prende o golpista na linha e captura a chave Pix
 tests/               testes do motor com pytest
 media/               capturas da demo geradas com Playwright headless
@@ -41,7 +41,7 @@ media/               capturas da demo geradas com Playwright headless
 
 **Modo apresentação.** O botão "Assistir em 60 segundos" (ou o link `?assistir`) roda o fluxo inteiro sozinho: o golpe, a contestação, o caso MED aberto, a fila bloqueada pelo analista e o resultado, R$ 6.174,66 recuperados contra R$ 153,94 do MED antigo. Dá para parar a qualquer momento e investigar à mão.
 
-Não há servidor, banco de dados nem chamada de API ao vivo. A demo é um site estático: abre no navegador, sem login e sem instalar nada.
+Não há servidor, banco de dados nem chamada de API ao vivo. A demo é um site estático: abre no navegador, sem login e sem instalar nada. A biblioteca do grafo (Cytoscape.js 3.30.2, licença MIT) vai no próprio repositório, então o grafo não depende de CDN. As fontes do Google são opcionais: se não carregarem, o navegador usa as fontes do sistema.
 
 ## Como o motor funciona
 
@@ -77,9 +77,9 @@ Também há os cenários do falso parente (R$ 3.500) e da falsa venda (R$ 1.200)
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
-pip install pytest            # só para os testes; o motor não tem dependências
-python -m pytest -q           # testes do motor
-python scripts/exportar.py    # gera os dados sintéticos e exporta docs/dados/*.json
+pip install -r requirements-dev.txt   # só o pytest; o motor não tem dependências
+python -m pytest -q                   # 20 testes do motor
+python scripts/exportar.py            # gera os dados sintéticos e exporta docs/dados/*.json
 python -m http.server 8000 --directory docs   # abra http://localhost:8000
 ```
 
@@ -104,8 +104,12 @@ Plataformas como **Feedzai** (pontuação de risco de transações em tempo real
 
 O Rastro atua **depois do golpe**, no fluxo do MED 2.0: segue o dinheiro pelas 5 camadas exigidas pela regra, diz quanto ainda dá para bloquear e entrega o caso pronto para o analista. É feito para **instituições pequenas, cooperativas de crédito e instituições de pagamento**, que agora têm a mesma obrigação dos grandes bancos e não têm time de dados para cumpri-la. É explicável por desenho: cada ponto da pontuação aponta para um fato do extrato.
 
+## Uso de IA
+
+Ferramentas de IA (agentes e modelos de linguagem) foram usadas para escrever código, textos da interface e as análises MED, como o item 6.4 do regulamento do Hack Brasil permite e recomenda. O motor de rastreio é determinístico, em Python puro, e a demo não chama nenhum modelo ao vivo: as análises foram redigidas offline e gravadas em `rastro/analises.json`, com os números preenchidos pelo motor. A Isca (Vovó Dalva) usa um roteiro fixo e voz sintetizada. Nenhuma decisão de bloqueio é tomada pela IA; quem confirma é o analista.
+
 ## Licença
 
-MIT. Veja [LICENSE](LICENSE).
+MIT. Veja [LICENSE](LICENSE). O grafo da demo usa [Cytoscape.js 3.30.2](https://github.com/cytoscape/cytoscape.js), também em licença MIT, copiado para `docs/vendor/` (item 6.2 do regulamento).
 
 Rastro · Hack Brasil 2026 · Gustavo Martini Carriconde, ResumoCast Ventures
