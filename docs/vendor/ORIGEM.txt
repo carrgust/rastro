@@ -1,0 +1,6 @@
+Cytoscape.js 3.30.2
+Origem do arquivo minificado: https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js
+Repositório original: https://github.com/cytoscape/cytoscape.js
+Licença: MIT (veja cytoscape.LICENSE.txt)
+Incluído neste repositório, sem o histórico original, para a demo do Rastro
+funcionar sem depender de CDN, nos termos do item 6.2 do regulamento do Hack Brasil 2026.
